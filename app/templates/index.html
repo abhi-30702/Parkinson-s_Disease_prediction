@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parkinson's Disease Prediction</title>
+
+    <!-- Basic Styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            background: #ffffff;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1f6391;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+
+        .positive {
+            background: #ffdddd;
+            color: #c0392b;
+        }
+
+        .negative {
+            background: #ddffdd;
+            color: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Parkinson's Disease Prediction System</h1>
+    <p>Enter biomedical voice measurements to predict Parkinson's disease</p>
+
+    <form method="POST">
+        <div class="grid">
+            {% for i in range(1, 23) %}
+                <input type="number" step="any" name="f{{ i }}" placeholder="Feature {{ i }}" required>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if 'Detected' in prediction %}positive{% else %}negative{% endif %}">
+            <strong>{{ prediction }}</strong><br>
+            {% if confidence %}
+                Confidence: {{ confidence }} %
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
