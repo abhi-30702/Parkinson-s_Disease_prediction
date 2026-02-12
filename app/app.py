@@ -18,15 +18,15 @@ scaler = pickle.load(open(SCALER_PATH, "rb"))
 def index():
     prediction = None
     confidence = None
+    values = None
 
     if request.method == "POST":
         try:
-            features = [
-                float(request.form[f"f{i}"]) for i in range(1, 23)
-            ]
+        
+            features = [float(request.form[f"f{i}"]) for i in range(1, 23)]
+            values = features  
 
             input_array = np.array(features).reshape(1, -1)
-
             input_scaled = scaler.transform(input_array)
 
             result = model.predict(input_scaled)[0]
@@ -41,12 +41,12 @@ def index():
 
         except Exception as e:
             prediction = "Error in input values"
-            confidence = None
 
     return render_template(
         "index.html",
         prediction=prediction,
-        confidence=confidence
+        confidence=confidence,
+        values=values
     )
 
 if __name__ == "__main__":
